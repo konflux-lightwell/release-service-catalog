@@ -259,7 +259,7 @@ spec:
           fi
           printf '%s\n' "${STATEMENT}" > "${PROVENANCE_FILE}"
           echo "  Saved ${PREDICATE_TYPE} Chains provenance to ${PROVENANCE_FILE}"
-          if [[ -z "${PROV_FILE}" || "${PROVENANCE_FILE}" < "${PROV_FILE}" ]]; then
+          if [[ -z "${PROV_FILE}" ]]; then
             PROV_FILE="${PROVENANCE_FILE}"
           fi
         done < "${IMAGES_TXT}"
@@ -268,7 +268,7 @@ spec:
         ls -la "${PROVENANCE_DIR}"
 
         # All images in a Snapshot share one build. Read parameters from the
-        # first verified statement by digest, as before.
+        # first verified statement in Snapshot order.
         BUILD_PARAMS='{}'
         if [[ -n "${PROV_FILE}" ]]; then
           BUILD_PARAMS=$(jq -c '
