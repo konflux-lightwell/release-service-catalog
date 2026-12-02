@@ -72,7 +72,7 @@ spec:
       type: string
       description: The revision in the slanCuanGitUrl repo to be used
       # Pinned to an immutable commit, following the standard convention.
-      default: 32bad6bbcd7ee94662b1c396b4d04207d79ca39a
+      default: 5ee72973181bca2b4f9e70a47eb4b549e39998f0
     - name: ociStorage
       type: string
       description: OCI storage repository for Trusted Artifacts
