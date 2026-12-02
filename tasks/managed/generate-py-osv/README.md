@@ -10,11 +10,11 @@ enrichment. OSV output is threaded onward on the trusted artifact.
 
 | Name                       | Description                                                                                           | Optional | Default value                                 |
 |----------------------------|-------------------------------------------------------------------------------------------------------|----------|-----------------------------------------------|
-| SNAPSHOT_PATH              | Path to the reduced snapshot spec (relative to dataDir).                                              | No       | -                                             |
+| SNAPSHOT_PATH              | Path to the reduced snapshot spec (relative to dataDir)                                               | No       | -                                             |
 | OSIDB_API_URL              | The base URL of the OSIDB API                                                                         | Yes      | ""                                            |
 | OSIDB_KERBEROS_PRINCIPAL   | Kerberos principal used to authenticate to OSIDB                                                      | Yes      | ""                                            |
 | OSIDB_KERBEROS_KEYTAB_PATH | Path (inside the container) to the mounted OSIDB Kerberos keytab                                      | Yes      | /var/run/secrets/osidb-keytab/keytab          |
-| OSIDB_KEYTAB_SECRET_NAME   | Secret holding the OSIDB Kerberos keytab.                                                             | Yes      | osidb-keytab-secret                           |
+| OSIDB_KEYTAB_SECRET_NAME   | Secret holding the OSIDB Kerberos keytab                                                              | Yes      | osidb-keytab-secret                           |
 | BUILD_INDEX_MEDIA_TYPE     | OCI artifact type used to discover the build-index referrer                                           | Yes      | application/vnd.lightwell.build-index.v1+json |
 | sourceDataArtifact         | Trusted Artifact containing the reduced snapshot spec and files                                       | No       | -                                             |
 | dataDir                    | The location where data will be stored                                                                | Yes      | /var/workdir                                  |

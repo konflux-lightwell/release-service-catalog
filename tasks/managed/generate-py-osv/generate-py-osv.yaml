@@ -13,7 +13,7 @@ spec:
   params:
     - name: SNAPSHOT_PATH
       type: string
-      description: Path to the reduced snapshot spec (relative to dataDir).
+      description: Path to the reduced snapshot spec (relative to dataDir)
     - name: OSIDB_API_URL
       type: string
       description: The base URL of the OSIDB API
@@ -28,7 +28,7 @@ spec:
       default: /var/run/secrets/osidb-keytab/keytab
     - name: OSIDB_KEYTAB_SECRET_NAME
       type: string
-      description: Secret holding the OSIDB Kerberos keytab.
+      description: Secret holding the OSIDB Kerberos keytab
       default: osidb-keytab-secret
     - name: BUILD_INDEX_MEDIA_TYPE
       type: string
