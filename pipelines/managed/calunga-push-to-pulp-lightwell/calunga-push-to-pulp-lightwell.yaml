@@ -54,7 +54,7 @@ spec:
       type: string
       description: The revision in the slanCuanGitUrl repo to be used
       # Pinned to an immutable commit, following the standard convention.
-      default: 5ee72973181bca2b4f9e70a47eb4b549e39998f0
+      default: 67781026e245b0a854c5f67e32a4f776d80ffc76
     - name: registry-auth-secret
       type: string
       description: |
