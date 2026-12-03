@@ -144,7 +144,7 @@ spec:
         - name: sourceDataArtifact
           value: $(params.sourceDataArtifact)
     - name: closure-update
-      image: quay.io/light-factory/slan-cuan:25f5a4f867f1802ec0f61043b591579697e734a0@sha256:118f3273d0f55fd0a7770e1e0d8628661e9a366433404d84b07f4edfd99880d8
+      image: quay.io/light-factory/slan-cuan:latest@sha256:7ada6db821a1a7d1aaefa04257cd4a6335de6987fd6f9c654dd4a0634ba75a53
       volumeMounts:
         - name: service-account-secret
           mountPath: "/etc/service-account-secret"
