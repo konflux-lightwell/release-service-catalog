@@ -79,7 +79,7 @@ spec:
       type: string
       description: The revision in the slanCuanGitUrl repo to be used
       # Pinned to an immutable commit, following the standard convention.
-      default: 5ee72973181bca2b4f9e70a47eb4b549e39998f0
+      default: 3a260c7af3d021b9466fc079308a8de445a386a0
     - name: config
       description: Name of the ConfigMap with config options, e.g. ociStorage
       type: string
