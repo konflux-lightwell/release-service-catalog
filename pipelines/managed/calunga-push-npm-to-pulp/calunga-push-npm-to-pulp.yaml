@@ -405,8 +405,6 @@ spec:
           value: $(tasks.config.results.ociStorage)
         - name: orasOptions
           value: $(params.orasOptions)
-        - name: trustedArtifactsDebug
-          value: $(params.trustedArtifactsDebug)
         - name: ociArtifactExpiresAfter
           value: $(params.ociArtifactExpiresAfter)
       runAfter:
