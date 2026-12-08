@@ -8,22 +8,24 @@ spec:
     Release Components in a Snapshot to a pulp-backed npm registry. Each image
     in a Component is expected to be an OCI artifact containing npm .tgz packages
     (and optional *.tl-compliance.json sidecars) under the artifact root.
-    Compliance on Pulp is labels (tl.compliance_level from OCI sidecars) plus
-    optional package attestation OCI digests (tl.oci_registry_base /
-    tl.attestation_oci_digest / tl.attestation_predicate_type) when the upload
-    image supports generate-and-sign-npm-attestations and
-    pulp.complianceImagePrefix is set. PULP_FILE_REPOSITORY is intentionally
-    not passed so adjacent compliance JSON file uploads stay disabled until a
-    file repo is provisioned. After Pulp upload, upload-npm-closure publishes
-    per-package compliance OCI and the npm-closure-index on Quay. Quay refs
-    and the TL npm registry URL come from RPA pulp.complianceImagePrefix,
+    Compliance on Pulp is labels (lw.compliance_level from OCI sidecars; legacy
+    tl.* kept one-prefix-per-unit in slan-cuan) plus optional package
+    attestation OCI digests (lw.oci_registry_base / lw.attestation_oci_digest /
+    lw.attestation_predicate_type) when the upload image supports generate-and-
+    sign-npm-attestations and pulp.complianceImagePrefix is set.
+    PULP_FILE_REPOSITORY is intentionally not passed so adjacent compliance
+    JSON file uploads stay disabled until a file repo is provisioned. After
+    Pulp upload, slan-cuan javascript closure update publishes per-package
+    compliance OCI and the npm-closure-index on Quay. Quay refs and the npm
+    registry URL come from RPA pulp.complianceImagePrefix,
     pulp.closureIndexImage, and pulp.npmRegistryUrl (defaults keep calunga
     npm PoC behaviour). Cosign secret defaults from data.sign.cosignSecretName.
     pulp.requireAttestations (default false) fails closed when signing material
     or .att files are missing; pulp.allowContentReplace (default false) replaces
     same name@version on sha256 mismatch via targeted orphan cleanup.
-    extract uses slan-cuan javascript extract (Python); trustedProvenanceNamespaces
-    is the Snapshot namespace (collect-data.snapshotNamespace), not the task default.
+    extract and closure use slan-cuan javascript tasks (Python);
+    trustedProvenanceNamespaces is the Snapshot namespace
+    (collect-data.snapshotNamespace), not the task default.
     Sets allowSubjectImageNamespace true for LKO builds that lack PAC/Results.
     create-advisory runs when data.lightwell.createAdvisory is "true"
     (default); set "false" to skip Errata advisory creation.
@@ -82,6 +84,9 @@ spec:
       # Pinned to an immutable commit, following the standard convention.
       # Image digests live in slan-cuan tekton/tasks/**, not here.
       # e421470: LKO subject-ns trust (opt-in) + image pin for e177ce9.
+      # TODO(LWLP-4134): bump after slan-cuan pulp_labels (tl/lw one-prefix)
+      # lands and tekton/tasks/javascript/* image digests are rebuilt — that
+      # pin covers extract, upload, and closure-update.
       default: e4214705f03b9336c8595c18196ee64ceefcbc64
     - name: registry-auth-secret
       type: string
@@ -426,23 +431,25 @@ spec:
         - extract-npm-artifacts
         - collect-task-params
 
+    # slan-cuan javascript closure update (replaces RSC upload-npm-closure /
+    # npm-release-closure-update). Image digest is whatever
+    # slanCuanGitRevision's task YAML pins — bump that revision before merge
+    # once pulp_labels lands (see slanCuanGitRevision TODO).
     - name: push-npm-closure
       taskRef:
         resolver: "git"
         params:
           - name: url
-            value: $(params.taskGitUrl)
+            value: $(params.slanCuanGitUrl)
           - name: revision
-            value: $(params.taskGitRevision)
+            value: $(params.slanCuanGitRevision)
           - name: pathInRepo
-            value: tasks/managed/upload-npm-closure/upload-npm-closure.yaml
+            value: tekton/tasks/javascript/slan-cuan-javascript-closure-update.yaml
       params:
-        - name: PULP_BASE_URL
+        - name: PULP_URL
           value: $(tasks.collect-task-params.results.extractedValues[0])
         - name: PULP_DOMAIN
           value: $(tasks.collect-task-params.results.extractedValues[1])
-        - name: PULP_API_ROOT
-          value: $(tasks.collect-task-params.results.extractedValues[2])
         - name: PULP_REPOSITORY
           value: $(tasks.collect-task-params.results.extractedValues[3])
         - name: SERVICE_ACCOUNT_SECRET_NAME
@@ -457,16 +464,14 @@ spec:
           value: "$(tasks.push-npm-pulp.results.sourceDataArtifact)"
         - name: dataDir
           value: $(params.dataDir)
-        - name: taskGitUrl
+        - name: catalogGitUrl
           value: $(params.taskGitUrl)
-        - name: taskGitRevision
+        - name: catalogGitRevision
           value: $(params.taskGitRevision)
         - name: ociStorage
           value: $(tasks.config.results.ociStorage)
         - name: orasOptions
           value: $(params.orasOptions)
-        - name: trustedArtifactsDebug
-          value: $(params.trustedArtifactsDebug)
         - name: ociArtifactExpiresAfter
           value: $(params.ociArtifactExpiresAfter)
       runAfter:
