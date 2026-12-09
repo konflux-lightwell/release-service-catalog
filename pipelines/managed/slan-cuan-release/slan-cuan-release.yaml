@@ -87,7 +87,7 @@ spec:
     - name: slanCuanGitRevision
       type: string
       description: The revision in the slanCuanGitUrl repo to be used
-      default: 86ee2cc692f23225f32fe850544ae1bd1b5d18f8
+      default: 154b1629fcd83631dd6b2d4cfbcaa961a0bf3f73
 
     # Extract parameters
     - name: registry-auth-secret
