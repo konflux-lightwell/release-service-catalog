@@ -74,9 +74,9 @@ spec:
       description: The revision in the slanCuanGitUrl repo to be used
       # Pinned to an immutable commit, following the standard convention.
       # Image digests live in slan-cuan tekton/tasks/**, not here.
-      # 154b162: image pin for 60e902c (closure PULP_CERT_SECRET default
-      # pulp-client-cert-unset; covers extract and upload).
-      default: 154b1629fcd83631dd6b2d4cfbcaa961a0bf3f73
+      # 3234f51: image pin for eb82206 (npm CycloneDX subject at
+      # components[0]; covers extract and upload).
+      default: 3234f51dbbd2ddda97ed5fd7ce582bafe8dbf27b
     - name: registry-auth-secret
       type: string
       description: |
