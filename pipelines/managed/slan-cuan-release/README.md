@@ -7,8 +7,13 @@ PNC (Project Newcastle). All per-release configuration (image reference, signing
 Pulp target) is derived from the Snapshot and ReleasePlanAdmission data
 via collect-data (including the VEX Pulp repository under `.pulp.vexRepository`,
 the opt-in `.pulp.skipAssociate` flag (default `"false"`) that skips the Maven
-repository association in publish, and
-the optional GitHub OSV publication target under `.githubOsv`),
+repository association in publish,
+the content collision policy under `.pulp.contentCollisionPolicy` (default `"error"`,
+which fails the publish closed when content already in Pulp differs from this build;
+`"replace"` swaps this build's content in and is intended for stage landing
+repositories; because collect-data merges spec.data with RPA > ReleasePlan > Release
+precedence, a one-off correction release may also set it via `Release.spec.data`),
+and the optional GitHub OSV publication target under `.githubOsv`),
 and the signing requester identity is extracted from Release attribution
 via extract-requester-from-release, so no pipeline parameters need to be supplied at invocation time.
 
@@ -31,7 +36,7 @@ via extract-requester-from-release, so no pipeline parameters need to be supplie
 | taskGitUrl                      | The url to the git repo where release-service-catalog tasks are stored                                                                                                                                                                                                                                                               | Yes      | https://github.com/konflux-lightwell/release-service-catalog.git |
 | taskGitRevision                 | The revision in the taskGitUrl repo to be used                                                                                                                                                                                                                                                                                       | No       | -                                                                |
 | slanCuanGitUrl                  | The url to the git repo where the slan-cuan tasks are stored                                                                                                                                                                                                                                                                         | Yes      | https://github.com/konflux-lightwell/slan-cuan.git               |
-| slanCuanGitRevision             | The revision in the slanCuanGitUrl repo to be used                                                                                                                                                                                                                                                                                   | Yes      | 154b1629fcd83631dd6b2d4cfbcaa961a0bf3f73                         |
+| slanCuanGitRevision             | The revision in the slanCuanGitUrl repo to be used                                                                                                                                                                                                                                                                                   | Yes      | b8866aac82421ae0667a63f15203bf99d7c2d2a4                         |
 | registry-auth-secret            | Kubernetes Secret name for registry authentication (.dockerconfigjson format). Points to a Docker/Podman auth config for accessing private registries                                                                                                                                                                                | Yes      | registry-auth                                                    |
 | trusted-artifacts-auth-secret   | Kubernetes Secret name for registry authentication (.dockerconfigjson format) against the trusted-artifacts registry (quay.io/konflux-ci/release-service-trusted-artifacts), used to fetch the signed blob produced by the signing InternalRequest                                                                                   | Yes      | quay-token-konflux-release-trusted-artifacts-secret              |
 | force-extract                   | Overwrite existing output directory if it exists. Without this flag, the extract task refuses to overwrite existing directories                                                                                                                                                                                                      | Yes      | false                                                            |

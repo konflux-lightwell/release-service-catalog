@@ -19,8 +19,13 @@ spec:
     Pulp target) is derived from the Snapshot and ReleasePlanAdmission data
     via collect-data (including the VEX Pulp repository under `.pulp.vexRepository`,
     the opt-in `.pulp.skipAssociate` flag (default `"false"`) that skips the Maven
-    repository association in publish, and
-    the optional GitHub OSV publication target under `.githubOsv`),
+    repository association in publish,
+    the content collision policy under `.pulp.contentCollisionPolicy` (default `"error"`,
+    which fails the publish closed when content already in Pulp differs from this build;
+    `"replace"` swaps this build's content in and is intended for stage landing
+    repositories; because collect-data merges spec.data with RPA > ReleasePlan > Release
+    precedence, a one-off correction release may also set it via `Release.spec.data`),
+    and the optional GitHub OSV publication target under `.githubOsv`),
     and the signing requester identity is extracted from Release attribution
     via extract-requester-from-release, so no pipeline parameters need to be supplied at invocation time.
   params:
@@ -87,7 +92,7 @@ spec:
     - name: slanCuanGitRevision
       type: string
       description: The revision in the slanCuanGitUrl repo to be used
-      default: 154b1629fcd83631dd6b2d4cfbcaa961a0bf3f73
+      default: b8866aac82421ae0667a63f15203bf99d7c2d2a4
 
     # Extract parameters
     - name: registry-auth-secret
@@ -265,7 +270,8 @@ spec:
               {"resultIndex": 13, "key": ".githubOsv.branch", "default": "main"},
               {"resultIndex": 14, "key": ".githubOsv.path", "default": "advisories"},
               {"resultIndex": 15, "key": ".pulp.vexRepository", "default": ""},
-              {"resultIndex": 16, "key": ".pulp.skipAssociate", "default": "false"}
+              {"resultIndex": 16, "key": ".pulp.skipAssociate", "default": "false"},
+              {"resultIndex": 17, "key": ".pulp.contentCollisionPolicy", "default": "error"}
             ]
         - name: ociStorage
           value: $(params.ociStorage)
@@ -579,6 +585,8 @@ spec:
           value: $(tasks.collect-task-params.results.extractedValues[10])
         - name: SKIP_ASSOCIATE
           value: $(tasks.collect-task-params.results.extractedValues[16])
+        - name: CONTENT_COLLISION_POLICY
+          value: $(tasks.collect-task-params.results.extractedValues[17])
         - name: CA_CERT_SECRET
           value: $(params.publish-ca-cert-secret)
         - name: CA_CERT_PATH
