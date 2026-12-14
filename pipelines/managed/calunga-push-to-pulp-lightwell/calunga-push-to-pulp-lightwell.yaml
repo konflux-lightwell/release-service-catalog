@@ -144,7 +144,8 @@ spec:
               {"resultIndex": 9, "key": ".pulp.osvRepository", "default": ""},
               {"resultIndex": 10, "key": ".osidb.keytabSecretName", "default": "osidb-keytab-secret"},
               {"resultIndex": 11, "key": ".lightwell.skipPublishing", "default": "false"},
-              {"resultIndex": 12, "key": ".lightwell.publishAll", "default": "false"}
+              {"resultIndex": 12, "key": ".lightwell.publishAll", "default": "false"},
+              {"resultIndex": 13, "key": ".pulp.allowContentReplace", "default": "false"}
             ]
 
     - name: reduce-snapshot
@@ -324,34 +325,34 @@ spec:
         resolver: "git"
         params:
           - name: url
-            value: $(params.taskGitUrl)
+            value: $(params.slanCuanGitUrl)
           - name: revision
-            value: $(params.taskGitRevision)
+            value: $(params.slanCuanGitRevision)
           - name: pathInRepo
-            value: tasks/managed/upload-py-pulp/upload-py-pulp.yaml
+            value: tekton/tasks/python/slan-cuan-python-publish.yaml
       params:
-        - name: PULP_BASE_URL
+        - name: SNAPSHOT_PATH
+          value: $(tasks.collect-data.results.snapshotSpec)
+        - name: PAYLOAD_DIR
+          value: $(params.dataDir)/files
+        - name: PULP_URL
           value: $(tasks.collect-task-params.results.extractedValues[0])
         - name: PULP_DOMAIN
           value: $(tasks.collect-task-params.results.extractedValues[1])
-        - name: PULP_API_ROOT
-          value: $(tasks.collect-task-params.results.extractedValues[2])
         - name: PULP_REPOSITORY
           value: $(tasks.collect-task-params.results.extractedValues[3])
-        - name: SERVICE_ACCOUNT_SECRET_NAME
+        - name: PULP_AUTH_SECRET
           value: $(tasks.collect-task-params.results.extractedValues[4])
-        - name: PULP_DISTRIBUTION_BASE_PATH
-          value: $(tasks.collect-task-params.results.extractedValues[5])
+        - name: ALLOW_CONTENT_REPLACE
+          value: $(tasks.collect-task-params.results.extractedValues[13])
         - name: sourceDataArtifact
           value: "$(tasks.generate-py-osv.results.sourceDataArtifact)"
         - name: dataDir
           value: $(params.dataDir)
-        - name: taskGitUrl
+        - name: catalogGitUrl
           value: $(params.taskGitUrl)
-        - name: taskGitRevision
+        - name: catalogGitRevision
           value: $(params.taskGitRevision)
-        - name: ociStorage
-          value: $(params.ociStorage)
       runAfter:
         - generate-py-osv
         - collect-task-params
