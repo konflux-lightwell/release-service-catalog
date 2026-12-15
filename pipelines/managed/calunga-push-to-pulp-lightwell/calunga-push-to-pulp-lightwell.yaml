@@ -145,7 +145,8 @@ spec:
               {"resultIndex": 10, "key": ".osidb.keytabSecretName", "default": "osidb-keytab-secret"},
               {"resultIndex": 11, "key": ".lightwell.skipPublishing", "default": "false"},
               {"resultIndex": 12, "key": ".lightwell.publishAll", "default": "false"},
-              {"resultIndex": 13, "key": ".pulp.allowContentReplace", "default": "false"}
+              {"resultIndex": 13, "key": ".pulp.allowContentReplace", "default": "false"},
+              {"resultIndex": 14, "key": ".osidb.proxy", "default": ""}
             ]
 
     - name: reduce-snapshot
@@ -293,6 +294,8 @@ spec:
           value: $(tasks.collect-data.results.snapshotSpec)
         - name: sourceDataArtifact
           value: "$(tasks.rh-sign-python-wheels.results.sourceDataArtifact)"
+        - name: OSIDB_PROXY
+          value: $(tasks.collect-task-params.results.extractedValues[14])
         - name: OSIDB_API_URL
           value: $(tasks.collect-task-params.results.extractedValues[6])
         - name: OSIDB_KERBEROS_PRINCIPAL

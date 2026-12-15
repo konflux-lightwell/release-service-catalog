@@ -11,6 +11,7 @@ enrichment. OSV output is threaded onward on the trusted artifact.
 | Name                       | Description                                                                                           | Optional | Default value                                 |
 |----------------------------|-------------------------------------------------------------------------------------------------------|----------|-----------------------------------------------|
 | SNAPSHOT_PATH              | Path to the reduced snapshot spec (relative to dataDir)                                               | No       | -                                             |
+| OSIDB_PROXY                | Optional HTTP proxy for OSIDB token and API requests only                                             | Yes      | ""                                            |
 | OSIDB_API_URL              | The base URL of the OSIDB API                                                                         | Yes      | ""                                            |
 | OSIDB_KERBEROS_PRINCIPAL   | Kerberos principal used to authenticate to OSIDB                                                      | Yes      | ""                                            |
 | OSIDB_KERBEROS_KEYTAB_PATH | Path (inside the container) to the mounted OSIDB Kerberos keytab                                      | Yes      | /var/run/secrets/osidb-keytab/keytab          |

@@ -14,6 +14,10 @@ spec:
     - name: SNAPSHOT_PATH
       type: string
       description: Path to the reduced snapshot spec (relative to dataDir)
+    - name: OSIDB_PROXY
+      type: string
+      description: Optional HTTP proxy for OSIDB token and API requests only
+      default: ""
     - name: OSIDB_API_URL
       type: string
       description: The base URL of the OSIDB API
@@ -172,7 +176,7 @@ spec:
 
         echo "Wrote registry auth for $(wc -l < "${IMAGES_TXT}") image(s) to ${AUTH_OUT}"
     - name: generate
-      image: quay.io/light-factory/slan-cuan:latest@sha256:eb54a649403f0084f15ecf8b955056be3432d38628df2a356ae36a7d9232e426
+      image: quay.io/light-factory/slan-cuan:latest@sha256:c1499fbe941b2ee59ae08c2e1ee51985a3a737cdde4f19c9e98db59532e13677
       computeResources:
         limits:
           memory: 512Mi
@@ -180,6 +184,9 @@ spec:
         requests:
           memory: 512Mi
           cpu: 250m
+      env:
+        - name: SLAN_CUAN_OSIDB_PROXY
+          value: $(params.OSIDB_PROXY)
       command:
         - slan-cuan
       args:
