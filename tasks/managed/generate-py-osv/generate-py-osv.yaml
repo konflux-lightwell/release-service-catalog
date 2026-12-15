@@ -172,7 +172,7 @@ spec:
 
         echo "Wrote registry auth for $(wc -l < "${IMAGES_TXT}") image(s) to ${AUTH_OUT}"
     - name: generate
-      image: quay.io/light-factory/slan-cuan:latest@sha256:7ada6db821a1a7d1aaefa04257cd4a6335de6987fd6f9c654dd4a0634ba75a53
+      image: quay.io/light-factory/slan-cuan:latest@sha256:eb54a649403f0084f15ecf8b955056be3432d38628df2a356ae36a7d9232e426
       computeResources:
         limits:
           memory: 512Mi
