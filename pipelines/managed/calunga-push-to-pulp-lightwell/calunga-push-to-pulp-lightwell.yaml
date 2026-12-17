@@ -54,7 +54,7 @@ spec:
       type: string
       description: The revision in the slanCuanGitUrl repo to be used
       # Pinned to an immutable commit, following the standard convention.
-      default: 46e93f022ca8a80354e467ce4691d650f92bb066
+      default: 150df363ea4b625b9fc370a1a70408e769993d2e
     - name: registry-auth-secret
       type: string
       description: |
@@ -145,7 +145,11 @@ spec:
               {"resultIndex": 10, "key": ".osidb.keytabSecretName", "default": "osidb-keytab-secret"},
               {"resultIndex": 11, "key": ".lightwell.skipPublishing", "default": "false"},
               {"resultIndex": 12, "key": ".lightwell.publishAll", "default": "false"},
-              {"resultIndex": 13, "key": ".pulp.allowContentReplace", "default": "false"}
+              {
+                "resultIndex": 13,
+                "key": ".pulp.contentCollisionPolicy",
+                "default": "error"
+              }
             ]
 
     - name: reduce-snapshot
@@ -343,7 +347,7 @@ spec:
           value: $(tasks.collect-task-params.results.extractedValues[3])
         - name: PULP_AUTH_SECRET
           value: $(tasks.collect-task-params.results.extractedValues[4])
-        - name: ALLOW_CONTENT_REPLACE
+        - name: CONTENT_COLLISION_POLICY
           value: $(tasks.collect-task-params.results.extractedValues[13])
         - name: sourceDataArtifact
           value: "$(tasks.generate-py-osv.results.sourceDataArtifact)"

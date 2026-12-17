@@ -15,8 +15,8 @@ spec:
     image prefix is set, a matching CycloneDX referrer is required and signed
     with the same cosign material as package attestations. pulp.sbomRepositoryUrl
     is the customer-facing distribution URL that must match the SBOM purl
-    repository_url qualifier. pulp.allowContentReplace (default false) replaces
-    same name@version on sha256 mismatch via targeted orphan cleanup.
+    repository_url qualifier. pulp.contentCollisionPolicy (default error) controls
+    same name@version on sha256 mismatch (error|replace|skip).
     extract uses slan-cuan javascript extract (Python); trustedProvenanceNamespaces
     is the Snapshot namespace (collect-data.snapshotNamespace). Sets
     allowSubjectImageNamespace true for LKO builds that lack PAC/Results.
@@ -76,7 +76,8 @@ spec:
       # Image digests live in slan-cuan tekton/tasks/**, not here.
       # 3234f51: image pin for eb82206 (npm CycloneDX subject at
       # components[0]; covers extract and upload).
-      default: 3234f51dbbd2ddda97ed5fd7ce582bafe8dbf27b
+      # Pinned to an immutable commit, following the standard convention.
+      default: 150df363ea4b625b9fc370a1a70408e769993d2e
     - name: registry-auth-secret
       type: string
       description: |
@@ -198,8 +199,8 @@ spec:
               },
               {
                 "resultIndex": 8,
-                "key": ".pulp.allowContentReplace",
-                "default": "false"
+                "key": ".pulp.contentCollisionPolicy",
+                "default": "error"
               },
               {
                 "resultIndex": 9,
@@ -367,7 +368,7 @@ spec:
           value: $(tasks.collect-task-params.results.extractedValues[6])
         - name: REQUIRE_ATTESTATIONS
           value: $(tasks.collect-task-params.results.extractedValues[7])
-        - name: ALLOW_CONTENT_REPLACE
+        - name: CONTENT_COLLISION_POLICY
           value: $(tasks.collect-task-params.results.extractedValues[8])
         - name: SBOM_REPOSITORY_URL
           value: $(tasks.collect-task-params.results.extractedValues[9])

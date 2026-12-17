@@ -21,8 +21,8 @@ spec:
     pulp.closureIndexImage, and pulp.npmRegistryUrl (defaults keep calunga
     npm PoC behaviour). Cosign secret defaults from data.sign.cosignSecretName.
     pulp.requireAttestations (default false) fails closed when signing material
-    or .att files are missing; pulp.allowContentReplace (default false) replaces
-    same name@version on sha256 mismatch via targeted orphan cleanup.
+    or .att files are missing; pulp.contentCollisionPolicy (default error) controls
+    same name@version on sha256 mismatch (error|replace|skip).
     extract and closure use slan-cuan javascript tasks;
     trustedProvenanceNamespaces is the Snapshot namespace
     (collect-data.snapshotNamespace), not the task default.
@@ -85,7 +85,8 @@ spec:
       # Image digests live in slan-cuan tekton/tasks/**, not here.
       # 41b5a99: image pin for eb54a64 (latest slan-cuan image digest;
       # covers extract, upload, and closure-update).
-      default: 41b5a998d3379083d495af6b1ac286d07c2e9890
+      # Pinned to an immutable commit, following the standard convention.
+      default: 150df363ea4b625b9fc370a1a70408e769993d2e
     - name: registry-auth-secret
       type: string
       description: |
@@ -238,8 +239,8 @@ spec:
               },
               {
                 "resultIndex": 11,
-                "key": ".pulp.allowContentReplace",
-                "default": "false"
+                "key": ".pulp.contentCollisionPolicy",
+                "default": "error"
               },
               {
                 "resultIndex": 12,
@@ -407,7 +408,7 @@ spec:
           value: $(tasks.collect-task-params.results.extractedValues[9])
         - name: REQUIRE_ATTESTATIONS
           value: $(tasks.collect-task-params.results.extractedValues[10])
-        - name: ALLOW_CONTENT_REPLACE
+        - name: CONTENT_COLLISION_POLICY
           value: $(tasks.collect-task-params.results.extractedValues[11])
         - name: SBOM_REPOSITORY_URL
           value: $(tasks.collect-task-params.results.extractedValues[12])
