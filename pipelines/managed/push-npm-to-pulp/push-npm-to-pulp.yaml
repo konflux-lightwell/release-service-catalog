@@ -77,7 +77,7 @@ spec:
       # 3234f51: image pin for eb82206 (npm CycloneDX subject at
       # components[0]; covers extract and upload).
       # Pinned to an immutable commit, following the standard convention.
-      default: 150df363ea4b625b9fc370a1a70408e769993d2e
+      default: 15ef8defa3fea570c1068ee1256b1063263d02da
     - name: registry-auth-secret
       type: string
       description: |
