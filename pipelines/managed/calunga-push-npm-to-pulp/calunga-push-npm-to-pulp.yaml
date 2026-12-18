@@ -86,7 +86,7 @@ spec:
       # 41b5a99: image pin for eb54a64 (latest slan-cuan image digest;
       # covers extract, upload, and closure-update).
       # Pinned to an immutable commit, following the standard convention.
-      default: 150df363ea4b625b9fc370a1a70408e769993d2e
+      default: 15ef8defa3fea570c1068ee1256b1063263d02da
     - name: registry-auth-secret
       type: string
       description: |
