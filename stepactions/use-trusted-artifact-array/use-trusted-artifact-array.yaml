@@ -6,7 +6,7 @@ metadata:
 spec:
   description: >-
     This stepaction extracts an array of Trusted Artifacts into a folder.
-  image: quay.io/konflux-ci/build-trusted-artifacts@sha256:9bd32f6bafb517b309e11a2d89365052b4ab3f1c9c23c4ffd45aff6f03960476
+  image: quay.io/konflux-ci/build-trusted-artifacts@sha256:c955e79898e0c6dbaeefd182b2353ce5285f9f6fb2ddbef5aa62542be36a334f
   env:
     # Set HOME variable to something else than `/` to avoid 'permission denied' problems when writing files.
     - name: HOME
